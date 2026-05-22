@@ -1,0 +1,23 @@
+# Environment files (contain secrets)
+.env
+.env.local
+.env.production
+backend/.env
+
+# Python
+backend/.venv
+backend/__pycache__
+backend/**/__pycache__
+backend/staticfiles
+**/*.pyc
+
+# Node
+frontend/node_modules
+frontend/dist
+
+# QA
+playwright-qa/node_modules
+playwright-qa/screenshots
+
+# Claude
+.claude/

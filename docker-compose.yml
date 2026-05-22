@@ -1,0 +1,18 @@
+services:
+  backend:
+    build: ./backend
+    environment:
+      - ORS_API_KEY=${ORS_API_KEY}
+      - DEBUG=False
+    # Not exposed to host — only reachable by frontend via Docker network
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        # Empty string → relative URL → nginx proxies /api/ to backend
+        VITE_API_URL: ""
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
